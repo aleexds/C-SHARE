@@ -2,6 +2,12 @@ using ControlGastos.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
+var port = Environment.GetEnvironmentVariable("PORT");
+if (!string.IsNullOrWhiteSpace(port))
+{
+    builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
+}
+
 // Add services to the container.
 builder.Services.AddRazorPages();
 builder.Services.AddScoped<GastoRepository>();
@@ -22,7 +28,10 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
+if (string.IsNullOrWhiteSpace(port))
+{
+    app.UseHttpsRedirection();
+}
 
 app.UseRouting();
 
