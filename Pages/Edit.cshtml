@@ -1,0 +1,60 @@
+@page "{id:int}"
+@model EditModel
+@{
+    ViewData["Title"] = "Editar gasto";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h4 mb-3">Editar gasto</h1>
+
+                <form method="post">
+                    <input type="hidden" asp-for="Gasto.Id" />
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Gasto.Descripcion" class="form-label"></label>
+                        <input asp-for="Gasto.Descripcion" class="form-control" />
+                        <span asp-validation-for="Gasto.Descripcion" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Gasto.Categoria" class="form-label"></label>
+                        <select asp-for="Gasto.Categoria" class="form-select">
+                            <option value="">Selecciona una categoría...</option>
+                            @foreach (var cat in Model.Categorias)
+                            {
+                                <option value="@cat">@cat</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Gasto.Categoria" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-sm-6">
+                            <label asp-for="Gasto.Monto" class="form-label"></label>
+                            <input asp-for="Gasto.Monto" class="form-control" type="number" step="0.01" min="0.01" />
+                            <span asp-validation-for="Gasto.Monto" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="Gasto.Fecha" class="form-label"></label>
+                            <input asp-for="Gasto.Fecha" class="form-control" type="date" />
+                            <span asp-validation-for="Gasto.Fecha" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a asp-page="/Index" class="btn btn-outline-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
